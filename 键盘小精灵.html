@@ -86,13 +86,15 @@
 
   /* ===== 屏幕键盘 ===== */
   .keyboard {
-    flex: 0 0 auto; padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    flex: 0 0 auto; width: 100%; max-width: 600px; margin: 0 auto; box-sizing: border-box;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; gap: 7px; align-items: center;
     background: rgba(255,255,255,.55);
   }
-  .krow { display: flex; gap: 7px; justify-content: center; }
+  .krow { display: flex; gap: 7px; justify-content: center; width: 100%; }
   .key {
-    width: 38px; height: 46px; border-radius: 12px; border: none;
+    width: min(46px, calc((100vw - 20px - 9 * 7px) / 10)); flex: 0 0 auto;
+    height: 46px; border-radius: 12px; border: none;
     background: var(--panel); color: var(--ink); font-size: 20px; font-weight: 800;
     cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.12);
     display: flex; align-items: center; justify-content: center;
@@ -118,6 +120,13 @@
     padding: 14px 34px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 0 #c9a327;
   }
   .bigbtn:active { transform: translateY(3px); box-shadow: 0 3px 0 #c9a327; }
+
+  /* ===== 移动端适配 ===== */
+  @media (max-width: 480px) {
+    .hud { flex-wrap: wrap; gap: 4px 10px; }
+    .hud .hint { flex: 1 1 100%; }
+    .key { font-size: 17px; height: 44px; }
+  }
 </style>
 </head>
 <body>
